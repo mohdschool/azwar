@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081b24">
+<title>شاشة قاعات الامتحانات | مركز ضرار بن الأزور للبنين</title>
+<style>
+:root{color-scheme:dark;--bg:#071920;--surface:#132f38;--border:#365359;--white:#f7faf8;--muted:#bbd0cb;--accent:#f0cc8d;--green:#88e3c5}
+*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--white)}body{line-height:1.42}button,input,a{font:inherit}button,a{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--green);outline-offset:4px}.loading{height:100vh;display:grid;place-items:center;font-size:28px;color:var(--muted)}
+.screen{position:fixed;right:0;top:0;transform-origin:top right;padding:24px 30px 18px;display:flex;flex-direction:column;gap:18px;overflow:hidden;background:radial-gradient(ellipse at 90% 0%,#1b4245 0,transparent 60%),radial-gradient(ellipse at 0% 100%,#102f3c 0,transparent 50%),#081b24;--accent:#f2cd8f}
+.screen.running{--accent:#7ce5c5}.screen.warning{--accent:#ffbf6d}.screen.finished,.screen.complete{--accent:#9ae6c6}
+.oman-line{position:absolute;top:0;right:0;left:0;height:4px;background:linear-gradient(90deg,#cb3339 0 33%,#f3f6ee 33% 66%,#3b9c6d 66%);}
+.header{display:flex;align-items:center;justify-content:space-between;gap:22px;padding-bottom:15px;border-bottom:1px solid #385459;flex:none}
+.brand{display:flex;align-items:center;gap:18px;min-width:0}.brand-mark{width:72px;height:76px;flex:none;border-radius:16px;background:#f0f5ed;color:#176755;display:grid;place-items:center;box-shadow:0 8px 26px #0003}.brand-mark svg{width:39px;height:39px}.overline{font-size:15px;font-weight:600;color:#bed4cf}.header h1{font-size:36px;line-height:1.2;margin:3px 0 5px;letter-spacing:-.02em}.header-sub{font-size:16px;font-weight:600;color:#9bd1c2}.clock{flex:none;border-right:1px solid #3b575a;padding-right:21px;text-align:left}.clock-label{font-size:13px;color:var(--muted);font-weight:600}.clock-value{display:flex;direction:ltr;align-items:baseline;justify-content:flex-end;gap:8px;line-height:1.06;font-size:44px;font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums;padding:4px 0}.clock-value span{direction:rtl;font-size:17px;color:var(--green);font-weight:600;letter-spacing:0}.clock-date{font-size:16px;color:var(--muted);font-weight:600}
+.exam-card{border:1px solid #3e5a5d;border-radius:24px;background:linear-gradient(145deg,#1b3c44,#112b36 59%,#102832);box-shadow:0 20px 45px #0002;flex:1;min-height:0;padding:24px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:17px;position:relative;overflow:hidden}
+.exam-card::before{content:"";position:absolute;top:0;right:32px;height:4px;width:130px;border-radius:0 0 5px 5px;background:var(--accent)}
+.exam-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}.status{display:flex;align-items:center;gap:10px;border:1px solid color-mix(in srgb,var(--accent) 47%,transparent);background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);padding:7px 15px;font-weight:700;font-size:20px;border-radius:24px}.status span{width:11px;height:11px;border-radius:50%;background:currentColor}.exam-date{display:flex;align-items:center;gap:9px;font-size:22px;color:var(--muted);font-weight:600}.exam-date svg{width:24px;height:24px;color:var(--green)}
+.exam-content{display:flex;flex:1;min-height:0;gap:20px;align-items:stretch}.exam-primary{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:16px;text-align:center}.subject-area{min-width:0}.subject-over{font-size:20px;font-weight:600;color:var(--muted);margin-bottom:5px}.subject{font-size:65px;line-height:1.22;letter-spacing:-.04em;font-weight:800;margin:0;overflow-wrap:anywhere}.subject.long{font-size:56px}.subject span{display:block}.subject span+span{font-size:.72em;color:#dfeae7;margin-top:3px}.time-area{border-top:1px solid #426063;border-bottom:1px solid #426063;padding:16px 0 11px}.timer-label{font-size:29px;color:var(--accent);font-weight:700;margin-bottom:8px;line-height:1.2}.digits{display:flex;justify-content:center;gap:15px;align-items:flex-start;white-space:nowrap}.digit-group{display:flex;align-items:flex-start;gap:15px}.digit{display:flex;flex-direction:column;align-items:center}.digit strong{font:800 158px/0.98 Arial,sans-serif;letter-spacing:-.075em;font-variant-numeric:tabular-nums;min-width:1.13em;text-align:center;text-shadow:0 6px 20px #0003}.digit span{font-size:20px;color:var(--muted);font-weight:600;margin-top:7px}.colon{font:700 121px/.95 Arial,sans-serif;color:var(--accent);opacity:.75}.digits.with-days .digit strong{font-size:124px}.digits.with-days .colon{font-size:92px}.warning .digit strong{color:#ffe1b3}.progress{display:flex;align-items:center;gap:12px;max-width:950px;margin:12px auto 0}.progress .track{height:10px;background:#ffffff1b;border-radius:10px;overflow:hidden;flex:1}.progress .track div{height:100%;background:var(--accent);border-radius:10px;transition:width .6s linear}.progress span{font-size:15px;color:var(--muted);font-weight:600;white-space:nowrap}.complete-message{font-size:52px;font-weight:800;color:var(--green);padding:27px 0}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;flex:none}.metric{border:1px solid #365258;background:#0a232d9c;border-radius:14px;padding:13px 16px;text-align:center;min-width:0}.metric-label{display:flex;align-items:center;justify-content:center;gap:8px;font-size:18px;color:var(--muted);font-weight:600}.metric-label svg{width:22px;height:22px;color:var(--green)}.metric-number{font-size:35px;font-weight:800;white-space:nowrap;line-height:1.14;margin-top:6px}.metric-number small{font-weight:600;color:var(--muted);font-size:17px;display:inline-block;margin-right:8px}
+.with-listening .exam-primary{gap:10px}.with-listening .subject{font-size:58px}.with-listening .digit strong{font-size:123px}.with-listening .digits.with-days .digit strong{font-size:95px}.with-listening .colon{font-size:94px}.with-listening .digits.with-days .colon{font-size:72px}.with-listening .timer-label{font-size:25px}
+.listening{width:360px;flex:none;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#102932;border:1px solid #45645e;border-radius:20px;padding:22px;gap:11px;text-align:center}.listening-icon{width:62px;height:62px;background:#234b44;color:var(--green);border-radius:15px;display:grid;place-items:center}.listening-icon svg{width:36px;height:36px}.listening h3{font-size:29px;margin:0}.listening-sub{color:var(--muted);font-size:17px;margin:-7px 0 4px}.audio-notice{color:#e5eae6;font-size:19px;line-height:1.55;font-weight:600;padding:13px;border-radius:12px;background:#1c3940;width:100%}.audio-notice.ready{font-size:16px;padding:9px;background:#24493d;color:#a8f2d1}.listening audio{width:100%;height:44px;color-scheme:light}.play-button{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#88e3c5;color:#0d382d;font-weight:800;font-size:20px;border:0;padding:12px;border-radius:12px;line-height:1.25}.play-button:hover{background:#b3f4de}.play-button svg{width:22px;height:22px;flex:none}.audio-error{font-size:15px;font-weight:700;color:#ffb4a0;margin:0}.audio-hint{font-size:14px;color:var(--muted);margin:0}.screen footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}.foot-note{font-size:17px;color:#cbe6da;font-weight:600}.admin-link{display:flex;align-items:center;gap:6px;text-decoration:none;color:#a4beb5;font-size:14px;white-space:nowrap}.admin-link:hover{color:#fff}.admin-link svg{width:16px;height:16px}
+.portrait.screen{padding:15px 14px;gap:12px}.portrait .header{flex-direction:column;align-items:stretch;gap:10px;padding-bottom:11px}.portrait .brand{gap:10px}.portrait .brand-mark{width:52px;height:56px;border-radius:12px}.portrait .brand-mark svg{width:29px;height:29px}.portrait .overline{font-size:12px}.portrait .header h1{font-size:25px}.portrait .header-sub{font-size:12px}.portrait .clock{border-right:0;border-top:1px solid #385459;padding:7px 0 0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 9px;text-align:right}.portrait .clock-label{font-size:11px}.portrait .clock-value{grid-column:2;grid-row:1/3;font-size:30px}.portrait .clock-value span{font-size:12px}.portrait .clock-date{font-size:13px}.portrait .exam-card{padding:16px 13px;gap:14px;border-radius:18px}.portrait .exam-top{flex-wrap:wrap;gap:6px}.portrait .status{font-size:14px;padding:5px 9px;gap:6px}.portrait .status span{width:8px;height:8px}.portrait .exam-date{font-size:13px;gap:5px}.portrait .exam-date svg{width:15px;height:15px}.portrait .exam-content{flex-direction:column;gap:12px}.portrait .exam-primary{gap:12px;justify-content:space-evenly}.portrait .subject-over{font-size:16px}.portrait .subject,.portrait .with-listening .subject{font-size:36px}.portrait .subject.long{font-size:31px}.portrait .time-area{padding:13px 0 9px}.portrait .timer-label,.portrait .with-listening .timer-label{font-size:20px}.portrait .digit strong,.portrait .with-listening .digit strong{font-size:68px}.portrait .digit span{font-size:14px;margin-top:4px}.portrait .colon,.portrait .with-listening .colon{font-size:48px}.portrait .digits,.portrait .digit-group{gap:6px}.portrait .digits.with-days .digit strong,.portrait .with-listening .digits.with-days .digit strong{font-size:50px}.portrait .digits.with-days .colon,.portrait .with-listening .digits.with-days .colon{font-size:36px}.portrait .metrics{gap:6px}.portrait .metric{padding:9px 5px}.portrait .metric-label{font-size:12px;gap:4px}.portrait .metric-label svg{width:15px;height:15px}.portrait .metric-number{font-size:21px;margin-top:5px}.portrait .metric-number small{font-size:10px;margin-right:3px}.portrait .progress{gap:6px;margin-top:8px}.portrait .progress span{font-size:11px}.portrait .progress .track{height:7px}.portrait .complete-message{font-size:31px;padding:22px 0}.portrait .listening{width:100%;padding:12px;gap:7px;border-radius:13px}.portrait .listening-icon{display:none}.portrait .listening h3{font-size:21px}.portrait .listening-sub{font-size:13px;margin:-3px 0 1px}.portrait .audio-notice{font-size:14px;padding:8px}.portrait .audio-notice.ready{font-size:12px;padding:5px}.portrait .listening audio{height:36px}.portrait .play-button{font-size:15px;padding:8px}.portrait .audio-hint,.portrait .audio-error{font-size:11px}.portrait .foot-note{font-size:12px;line-height:1.4}.portrait .admin-link{font-size:11px}.portrait .admin-link svg{width:13px;height:13px}
+.admin-page{min-height:100vh;background:radial-gradient(ellipse at right top,#1d4146,transparent 70%),#081b24;padding:35px 18px;display:flex;align-items:center;justify-content:center}.admin-card{width:min(630px,100%);background:#132f38;border:1px solid #35545a;box-shadow:0 18px 50px #0003;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:20px}.admin-brand{font-size:15px;font-weight:700;color:var(--green)}.admin-card h1{font-size:32px;margin:0;line-height:1.2}.admin-intro{font-size:16px;color:var(--muted);margin:-7px 0 0}.admin-form{display:flex;flex-direction:column;gap:13px}.admin-form label{font-size:16px;color:#e5f1eb;font-weight:700}.admin-form input{border:1px solid #608278;background:#0b222b;border-radius:10px;padding:13px;color:#fff;min-width:0;font-size:17px;width:100%}.admin-form input::placeholder{color:#839d99}.admin-form button{background:#92e4c6;border:0;border-radius:10px;color:#0b3228;font-weight:800;padding:12px 17px;font-size:16px}.admin-form button:disabled{opacity:.45;cursor:not-allowed}.admin-form button.secondary{background:#1d3c44;border:1px solid #58716d;color:#e4f1ea}.admin-form button.danger{color:#ffb3a0}.admin-actions{display:flex;gap:8px;flex-wrap:wrap}.admin-actions button{flex:1 1 130px}.saved-state{font-size:16px;font-weight:700;padding:11px 14px;border-radius:10px;background:#273b3e;color:#f2cc8c}.saved-state.has-link{background:#254d40;color:#a0eacb}.admin-help{font-size:14px;color:var(--muted);margin:0}.admin-feedback{padding:14px;border-radius:10px;font-size:16px;font-weight:600;margin:0}.admin-feedback.error{background:#733d36;color:#ffd6c9}.admin-feedback.success{background:#214f40;color:#b4f3d5}.test-audio{background:#0d222b;border-radius:12px;padding:13px}.test-audio p{color:var(--muted);font-size:14px;margin:0 0 9px}.test-audio audio{width:100%;color-scheme:light}.back-link{text-decoration:none;color:#9ce6cb;font-weight:600;font-size:16px;align-self:flex-start}.back-link:hover{text-decoration:underline}
+@media(max-width:500px){.admin-card{padding:23px 17px}.admin-card h1{font-size:26px}.admin-page{padding:18px 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+[hidden]{display:none!important}.screen footer button.admin-link{border:0;background:none;padding:0}.settings-dialog{color:var(--white);background:#132f38;border:1px solid #557571;border-radius:19px;padding:0;width:min(630px,94vw);max-height:92vh;overflow:auto;box-shadow:0 18px 80px #0009}.settings-dialog::backdrop{background:#05181ccc;backdrop-filter:blur(4px)}.settings-dialog .admin-card{width:100%;padding:25px;border:none;border-radius:0;box-shadow:none;gap:15px}.settings-dialog .admin-card h2{margin:0;font-size:25px}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.dialog-head button{background:#234550;border:1px solid #668880;border-radius:8px;color:white;padding:7px 11px;font-weight:700}.admin-form .warn-note{font-size:14px;color:#f6d7a1;background:#2f3838;padding:11px 13px;border-radius:10px;margin:0}.admin-form .local-note{font-size:14px;color:#a9ccc0;margin:0}.admin-form textarea{font:inherit}.settings-dialog .admin-feedback:empty{display:none}.audio-notice:empty{display:none}.screen{overflow:hidden}html,body{overflow:hidden}
+
+</style>
+</head><body>
+<!-- يجوز تعديل الرابط هنا فقط عند الإذن بإتاحة ملف الإنصات، ثم رفع الملف إلى GitHub. -->
+<script type="application/json" id="listening-config">{"url":""}</script>
+<div class="screen landscape off" id="screen">
+<div class="oman-line"></div>
+<header class="header">
+<div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg></div><div><div class="overline">سلطنة عُمان • وزارة التعليم</div><h1>مركز ضرار بن الأزور للبنين</h1><div class="header-sub">امتحانات دبلوم التعليم العام • الفصل الأول – الدور الأول ٢٠٢٦ / ٢٠٢٧م</div></div></div>
+<div class="clock"><div class="clock-label">التوقيت المحلي لسلطنة عُمان</div><div class="clock-value"><bdi id="clock">--:--:--</bdi><span id="clockPeriod"></span></div><div class="clock-date" id="todayDate">—</div></div>
+</header>
+<main class="exam-card" id="examCard">
+<div class="exam-top"><div class="status"><span></span><b id="status" style="font-weight:700">جارٍ التحميل</b></div><div class="exam-date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span id="examDate">—</span></div></div>
+<div class="exam-content">
+<div class="exam-primary"><div class="subject-area"><div class="subject-over" id="subjectOver">—</div><h2 class="subject" id="subject">—</h2></div>
+<div class="time-area"><div class="timer-label" id="timerTitle">الوقت المتبقي</div><div id="digits" class="digits" dir="ltr" role="timer" aria-label="الوقت المتبقي"></div><div class="complete-message" id="complete" hidden></div><div class="progress" id="progress" hidden><div class="track"><div id="progressFill"></div></div><span id="progressLabel"></span></div></div></div>
+<aside class="listening" id="listening" hidden>
+<div class="listening-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="12" width="4" height="8" rx="2"/><rect x="17" y="12" width="4" height="8" rx="2"/></svg></div><h3>الإنصات</h3><p class="listening-sub">امتحان اللغة الإنجليزية</p>
+<div id="audioNotice" class="audio-notice"></div><audio id="audio" controls preload="none" controlsList="nodownload noremoteplayback" hidden></audio>
+<button class="play-button" id="playButton" type="button" hidden>تشغيل تسجيل الإنصات</button><p id="audioError" class="audio-error" hidden>تعذّر تشغيل التسجيل. يرجى التحقق من الرابط والاتصال.</p><p class="audio-hint" id="audioHint" hidden>التشغيل يدوي بواسطة مراقب القاعة.</p>
+</aside></div>
+<div class="metrics" id="metrics">
+<div class="metric"><div class="metric-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>بداية الامتحان</div><div class="metric-number"><bdi>08:00</bdi><small>صباحًا</small></div></div>
+<div class="metric"><div class="metric-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4m0 1c5-4 8 4 14 0v11c-6 4-9-4-14 0"/></svg>نهاية الامتحان</div><div class="metric-number"><bdi>11:00</bdi><small>صباحًا</small></div></div>
+<div class="metric"><div class="metric-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10M7 21h10M8 3v4l4 5-4 5v4m8-18v4l-4 5 4 5v4"/></svg>زمن الإجابة</div><div class="metric-number">٣ ساعات</div></div>
+</div></main>
+<footer><div class="foot-note" id="note">نسأل الله لأبنائنا الطلبة التوفيق والسداد.</div><button type="button" id="settings" class="admin-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>إدارة الإنصات</button></footer>
+</div>
+<dialog class="settings-dialog" id="settingsDialog">
+<div class="admin-card"><div class="dialog-head"><div class="admin-brand">مركز ضرار بن الأزور للبنين</div><button id="closeSettings" type="button">إغلاق</button></div>
+<h2>إدارة تسجيل الإنصات</h2><p class="admin-intro">اللغة الإنجليزية • الثلاثاء ١٢ يناير ٢٠٢٧م • ٨:٠٠–١١:٠٠ صباحًا</p>
+<div class="admin-form"><div id="sourceStatus" class="saved-state">لم يُضف رابط بعد</div><label for="audioUrl">الرابط المباشر للتسجيل الصوتي (HTTPS)</label><input type="url" dir="ltr" id="audioUrl" placeholder="https://…/listening.mp3" autocomplete="off" spellcheck="false"><p class="admin-help">اختبر اتصال الصوت قبل استخدامه. احفظ الرابط لهذا الجهاز، أو نزّل نسخة جديدة من الملف لرفعها مركزيًا إلى GitHub.</p>
+<div class="admin-actions"><button id="localSave" type="button">حفظ لهذه الشاشة</button><button id="testLink" type="button" class="secondary">اختبار الصوت</button><button id="clearLocal" type="button" class="secondary danger">مسح الرابط المحلي</button><button id="downloadUpdated" type="button" class="secondary">تنزيل نسخة محدثة لكل القاعات</button></div>
+<div class="test-audio" id="testAudioWrap" hidden><p>اضغط التشغيل للتأكد من التسجيل.</p><audio controls preload="none" id="testAudio"></audio></div>
+<p class="warn-note">تنبّه: نسخة GitHub العامة لا تحمي الرابط من الاطّلاع على الكود. لا تنشر رابط ملف الامتحان إلا بعد الإذن بإتاحته. لا يوجد حفظ مركزي محمي في ملف HTML وحده.</p>
+<p class="local-note">بعد رفع النسخة المحدثة إلى GitHub، تتحقق شاشات القاعات المفتوحة من الرابط كل ٢٠ ثانية أثناء امتحان الإنجليزية.</p>
+<p class="admin-feedback" id="feedback" role="status"></p>
+</div></div></dialog>
+<script>
+"use strict";
+const ZONE="Asia/Muscat", ENGLISH_DATE="2027-01-12", LOCAL_KEY="dirar-bin-alazwar-classroom-audio-2026-27";
+const exams=[
+ ["2026-12-31","الرياضيات الأساسية","الرياضيات المتقدمة"],
+ ["2027-01-03","اللغة العربية"],
+ ["2027-01-04","التاريخ (العالم من حولي)"],
+ ["2027-01-06","الأحياء"],
+ ["2027-01-07","الدراسات الاجتماعية (هذا وطني)"],
+ ["2027-01-10","الفيزياء"],
+ ["2027-01-11","العلوم البيئية"],
+ [ENGLISH_DATE,"اللغة الإنجليزية"],
+ ["2027-01-17","الكيمياء"],
+ ["2027-01-18","التربية الإسلامية"],
+ ["2027-01-19","الجغرافيا والتقنيات الحديثة"]
+].map(([date,...subjects])=>({date,subjects,start:Date.parse(date+"T08:00:00+04:00"),end:Date.parse(date+"T11:00:00+04:00")}));
+const keyFormat=new Intl.DateTimeFormat("en-CA",{timeZone:ZONE,year:"numeric",month:"2-digit",day:"2-digit"});
+const dateFormatter=new Intl.DateTimeFormat("ar-OM",{timeZone:ZONE,calendar:"gregory",weekday:"long",year:"numeric",month:"long",day:"numeric"});
+const clockFormatter=new Intl.DateTimeFormat("en-US",{timeZone:ZONE,hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h12"});
+function dateKey(ms){const p=Object.fromEntries(keyFormat.formatToParts(new Date(ms)).map(x=>[x.type,x.value]));return p.year+"-"+p.month+"-"+p.day}
+function getExamState(ms){const today=exams.find(e=>e.date===dateKey(ms)),next=exams.find(e=>e.start>ms);if(today&&ms<today.start)return{stage:"before",exam:today,target:today.start};if(today&&ms<today.end)return{stage:today.end-ms<=15*60000?"warning":"running",exam:today,target:today.end};if(today)return{stage:"finished",exam:today,target:null};if(next)return{stage:"off",exam:next,target:next.start};return{stage:"complete",exam:null,target:null}}
+function isListeningTime(ms){const e=exams.find(e=>e.date===ENGLISH_DATE);return ms>=e.start&&ms<e.end}
+function splitDuration(ms){const total=Math.max(0,Math.ceil(ms/1000));return{days:Math.floor(total/86400),hours:Math.floor(total%86400/3600),minutes:Math.floor(total%3600/60),seconds:total%60}}
+const states={
+ before:{status:"بانتظار بدء الامتحان",over:"امتحان اليوم",timer:"الوقت المتبقي لبدء الامتحان",note:"استعد للامتحان، وتأكد من أدواتك."},
+ running:{status:"الامتحان جارٍ الآن",over:"امتحان اليوم",timer:"الوقت المتبقي لنهاية الامتحان",note:"اقرأ الأسئلة بتأنٍّ واستثمر وقتك جيدًا."},
+ warning:{status:"الدقائق الأخيرة",over:"امتحان اليوم",timer:"الوقت المتبقي لنهاية الامتحان",note:"راجع إجاباتك وتأكد من اكتمالها."},
+ finished:{status:"انتهى امتحان اليوم",over:"امتحان اليوم",timer:"انتهى زمن الإجابة",note:"الحمد لله على التمام، وبالتوفيق لأبنائنا الطلبة."},
+ off:{status:"لا يوجد امتحان اليوم",over:"الامتحان القادم",timer:"الوقت المتبقي لبدء الامتحان القادم",note:"نسأل الله لأبنائنا الطلبة التوفيق والسداد."},
+ complete:{status:"انتهت فترة الامتحانات",over:"الفصل الدراسي الأول – الدور الأول",timer:"تمت الامتحانات بحمد الله",note:"نسأل الله أن يكلل جهودكم بالنجاح."}
+};
+const $=id=>document.getElementById(id), audio=$("audio");
+let lastLayout="",lastDigitLayout="",lastAudioUrl="",centralUrl="",localUrl="",lastRefresh=0,refreshInProgress=false,storageAllowed=true,lastFitFrame=0;
+function validateUrl(v){if(!v.trim())return "";const u=new URL(v.trim());if(u.protocol!=="https:"||u.username||u.password||u.href.length>2000)throw new Error("استخدم رابط HTTPS مباشرًا لملف صوتي.");return u.href}
+try{centralUrl=validateUrl(JSON.parse($("listening-config").textContent).url||"")}catch{}
+try{localUrl=validateUrl(localStorage.getItem(LOCAL_KEY)||"")}catch{storageAllowed=false}
+function effectiveUrl(){return localUrl||centralUrl}
+function text(id,v){const e=$(id);if(e.textContent!==v)e.textContent=v}
+function fit(){lastFitFrame=0;const w=document.documentElement.clientWidth,h=document.documentElement.clientHeight;if(!w||!h)return;const portrait=w/h<1.12,s=Math.min(w/(portrait?440:1440),h/(portrait?900:810));$("screen").classList.toggle("portrait",portrait);$("screen").classList.toggle("landscape",!portrait);Object.assign($("screen").style,{width:w/s+"px",height:h/s+"px",transform:"scale("+s+")"})}
+function requestFit(){if(!lastFitFrame)lastFitFrame=requestAnimationFrame(fit)}
+function renderDigits(ms){const d=splitDuration(ms);const list=d.days>0?[[d.days,"يوم"],[d.hours,"ساعة"],[d.minutes,"دقيقة"],[d.seconds,"ثانية"]]:[[d.hours,"ساعة"],[d.minutes,"دقيقة"],[d.seconds,"ثانية"]];const mode=String(list.length);const el=$("digits");if(lastDigitLayout!==mode){el.replaceChildren();el.classList.toggle("with-days",d.days>0);list.forEach(([,label],i)=>{const group=document.createElement("div");group.className="digit-group";if(i){const c=document.createElement("span");c.className="colon";c.textContent=":";c.setAttribute("aria-hidden","true");group.append(c)}const digit=document.createElement("div");digit.className="digit";const strong=document.createElement("strong");strong.id="digit-"+i;const span=document.createElement("span");span.dir="rtl";span.textContent=label;digit.append(strong,span);group.append(digit);el.append(group)});lastDigitLayout=mode}list.forEach(([v],i)=>text("digit-"+i,String(v).padStart(2,"0")))}
+function updateMedia(now){
+ const active=isListeningTime(now),u=active?effectiveUrl():"";
+ if(u!==lastAudioUrl){audio.pause();if(u){audio.src=u}else{audio.removeAttribute("src")}audio.load();lastAudioUrl=u;$("audioError").hidden=true}
+ $("audio").hidden=!u;$("playButton").hidden=!u;$("audioHint").hidden=!u;
+ $("audioNotice").classList.toggle("ready",!!u);
+ text("audioNotice",!active?"يتاح التسجيل عند بدء الامتحان الساعة 8:00 صباحًا.":u?"التسجيل الصوتي جاهز للتشغيل":"بانتظار إضافة رابط تسجيل الإنصات.");
+}
+async function refreshCentral(now){
+ if(!isListeningTime(now)||refreshInProgress||now-lastRefresh<20000||!/^https?:$/.test(location.protocol))return;
+ lastRefresh=now;refreshInProgress=true;
+ try{const u=new URL(location.href);u.hash="";u.searchParams.set("_refresh",String(now));const res=await fetch(u.href,{cache:"no-store",credentials:"same-origin"});if(!res.ok)throw new Error();const doc=new DOMParser().parseFromString(await res.text(),"text/html");const node=doc.getElementById("listening-config");if(node){centralUrl=validateUrl(JSON.parse(node.textContent).url||"");updateMedia(Date.now());if($("settingsDialog").open)updateSourceStatus()}}catch{}finally{refreshInProgress=false}
+}
+function tick(){
+ const now=Date.now(),date=new Date(now),p=Object.fromEntries(clockFormatter.formatToParts(date).map(x=>[x.type,x.value]));
+ text("clock",p.hour+":"+p.minute+":"+p.second);text("clockPeriod",p.dayPeriod==="AM"?"صباحًا":"مساءً");text("todayDate",dateFormatter.format(date));
+ const state=getExamState(now),c=states[state.stage],active=state.stage==="running"||state.stage==="warning",english=state.exam?.date===ENGLISH_DATE&&state.stage!=="off"&&state.stage!=="finished";
+ const key=state.stage+"|"+(state.exam?.date||"");
+ if(key!==lastLayout){$("screen").classList.remove("before","running","warning","finished","off","complete");$("screen").classList.add(state.stage);text("status",c.status);text("examDate",state.exam?dateFormatter.format(state.exam.start):"العام الدراسي ٢٠٢٦ / ٢٠٢٧م");text("subjectOver",c.over);text("timerTitle",c.timer);text("note",c.note);const subject=$("subject");subject.replaceChildren();const names=state.exam?.subjects||["ختام امتحانات الدبلوم العام"];for(const name of names){const span=document.createElement("span");span.textContent=name;subject.append(span)}subject.classList.toggle("long",names.some(n=>n.length>27));$("digits").hidden=state.target===null;$("complete").hidden=state.target!==null;text("complete",state.stage==="finished"?"تمّ الامتحان":"بالتوفيق والنجاح");$("metrics").hidden=state.stage==="complete";$("progress").hidden=!active;$("listening").hidden=!english;$("examCard").classList.toggle("with-listening",english);lastLayout=key;updateMedia(now);requestFit()}
+ if(state.target)renderDigits(state.target-now);
+ if(active&&state.exam){const percent=Math.max(0,Math.min(100,(now-state.exam.start)/(state.exam.end-state.exam.start)*100));$("progressFill").style.width=percent+"%";text("progressLabel","انقضى "+Math.floor(percent)+"٪ من زمن الإجابة")}
+ if(english)refreshCentral(now);
+}
+function message(value,error=false){text("feedback",value);$("feedback").className=value?"admin-feedback "+(error?"error":"success"):"admin-feedback"}
+function updateSourceStatus(){text("sourceStatus",localUrl?"تم إعداد رابط محلي لهذه الشاشة":centralUrl?"تم إعداد الرابط المركزي داخل الملف":"لم يُضف رابط بعد");$("sourceStatus").classList.toggle("has-link",!!effectiveUrl())}
+$("settings").onclick=()=>{updateSourceStatus();$("audioUrl").value=effectiveUrl();message("");$("settingsDialog").showModal()};
+$("closeSettings").onclick=()=>$("settingsDialog").close();
+$("settingsDialog").addEventListener("close",()=>{const t=$("testAudio");t.pause();t.removeAttribute("src");t.load();$("testAudioWrap").hidden=true});
+$("settingsDialog").addEventListener("click",e=>{if(e.target===$("settingsDialog"))$("settingsDialog").close()});
+$("localSave").onclick=()=>{try{const u=validateUrl($("audioUrl").value);if(!u)throw new Error("أدخل رابط التسجيل أولًا.");localUrl=u;try{localStorage.setItem(LOCAL_KEY,u);storageAllowed=true}catch{storageAllowed=false}updateSourceStatus();updateMedia(Date.now());message(storageAllowed?"تم حفظ الرابط لهذه الشاشة.":"تم إعداد الرابط لهذه الجلسة فقط؛ المتصفح منع الحفظ المحلي.")}catch(e){message(e.message,true)}};
+$("clearLocal").onclick=()=>{localUrl="";try{localStorage.removeItem(LOCAL_KEY)}catch{}$("audioUrl").value=centralUrl;updateSourceStatus();updateMedia(Date.now());message("تم مسح الرابط المحلي. ستستخدم الشاشة الرابط المركزي عند توفره.")};
+$("testLink").onclick=()=>{try{const u=validateUrl($("audioUrl").value);if(!u)throw new Error("أدخل رابط التسجيل أولًا.");$("testAudio").src=u;$("testAudioWrap").hidden=false;message("التسجيل جاهز للاختبار. اضغط تشغيل.")}catch(e){message(e.message,true)}};
+$("testAudio").onerror=()=>message("تعذّر تشغيل الرابط كملف صوتي مباشر. تحقق من الصلاحية والاتصال.",true);
+$("downloadUpdated").onclick=async()=>{
+ try{
+ const u=validateUrl($("audioUrl").value);
+ // Copy this version, clear runtime fields and insert the centrally configured URL.
+ const doc=document.documentElement.cloneNode(true);
+ const cfg=doc.querySelector("#listening-config");cfg.textContent=JSON.stringify({url:u}).replace(/</g,"\\u003c");
+ doc.querySelector("#settingsDialog").removeAttribute("open");doc.querySelector("#testAudioWrap").hidden=true;doc.querySelector("#audioError").hidden=true;
+ doc.querySelector("#feedback").textContent="";doc.querySelector("#audioUrl").removeAttribute("value");
+ for(const a of doc.querySelectorAll("audio")){a.removeAttribute("src");a.setAttribute("preload","none");a.hidden=a.id==="audio"}
+ doc.querySelector("#listening").hidden=true;doc.querySelector("#playButton").hidden=true;doc.querySelector("#audioHint").hidden=true;
+ doc.querySelector("#digits").replaceChildren();doc.querySelector("#screen").removeAttribute("style");
+ const blob=new Blob(["<!doctype html>\n"+doc.outerHTML],{type:"text/html;charset=utf-8"});
+ const object=URL.createObjectURL(blob),a=document.createElement("a");a.href=object;a.download="index.html";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(object),1000);
+ message("تم تنزيل نسخة محدثة. ارفعها بدل ملف الموقع على GitHub لتحديث كل القاعات، بعد الإذن بإتاحة الرابط.");
+ }catch(e){message(e.message||"تعذر إنشاء الملف.",true)}
+};
+$("playButton").onclick=async()=>{if(audio.paused){try{await audio.play();$("audioError").hidden=true}catch{$("audioError").hidden=false}}else audio.pause()};
+audio.onplay=()=>{text("playButton","إيقاف مؤقت");$("audioError").hidden=true};
+audio.onpause=audio.onended=()=>text("playButton","تشغيل تسجيل الإنصات");
+audio.onerror=()=>{if(lastAudioUrl)$("audioError").hidden=false};
+window.addEventListener("resize",requestFit);window.visualViewport?.addEventListener("resize",requestFit);document.addEventListener("visibilitychange",()=>{tick();requestFit()});document.addEventListener("fullscreenchange",requestFit);
+tick();fit();setInterval(tick,250);
+</script>
+</body></html>
